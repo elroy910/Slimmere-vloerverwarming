@@ -109,6 +109,12 @@ To move the service to a Linux server or access the page from another device on 
 
 Yes. Uninstall the phone app and leave the MRC paired to your Smart Life account. Keep the current device ID and local key in your private `thermostat.env` file. The scheduler uses those values to talk directly to the thermostat over your LAN. Removing the device from the app or deleting the account are separate actions. [Tuya device removal](https://support.tuya.com/en/help/_detail/K9hutgejuwfh1), [TinyTuya LAN control](https://github.com/jasonacox/tinytuya#description)
 
+### Can I pair the MRC with another app or choose my own key?
+
+[Tuyeasie](https://github.com/esauvisky/Tuyeasie) is an Android alternative that pairs Tuya devices over Wi-Fi hotspot mode and exposes the device ID and local key. Home Assistant is optional. Pairing still uses Tuya for initial activation, and compatibility with the MRC 1 remains unverified.
+
+The stock MRC gets its local key during pairing. A self-generated key and fully offline pairing are unsupported by the documented setup. [Tuya Wi-Fi AP pairing](https://developer.tuya.com/en/docs/app-development/extension-activator-ap?id=Kcy3878yku80y)
+
 ### What if Smart Life shuts down?
 
 An existing installation can keep working as long as the MRC responds on the LAN and its current key remains valid. A reset or re-pair requires a fresh key, which could become unavailable if Tuya stops providing the pairing service. Some Tuya devices stop responding locally after an extended loss of access to Tuya's servers. Long-term offline operation of this MRC remains unverified. If local scheduling becomes unavailable, you can still set the temperature on the thermostat itself. [Tuya Local offline operation notes](https://github.com/make-all/tuya-local#offline-operation-issues), [MRC 1 manual](https://www.magnumheating.nl/wp-content/uploads/2023/10/MRC_quickguide_2023_EN_V1.pdf)
