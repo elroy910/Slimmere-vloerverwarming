@@ -103,6 +103,33 @@ On the Docker host, open [http://127.0.0.1:8088/](http://127.0.0.1:8088/). The r
 
 To move the service to a Linux server or access the page from another device on your private network, follow the [local server deployment guide](DEPLOY.md).
 
+## FAQ
+
+### Can I uninstall the Smart Life app after setup?
+
+Yes. Uninstall the phone app and leave the MRC paired to your Smart Life account. Keep the current device ID and local key in your private `thermostat.env` file. The scheduler uses those values to talk directly to the thermostat over your LAN. Removing the device from the app or deleting the account are separate actions. [Tuya device removal](https://support.tuya.com/en/help/_detail/K9hutgejuwfh1), [TinyTuya LAN control](https://github.com/jasonacox/tinytuya#description)
+
+### What if Smart Life shuts down?
+
+An existing installation can keep working as long as the MRC responds on the LAN and its current key remains valid. A reset or re-pair requires a fresh key, which could become unavailable if Tuya stops providing the pairing service. Some Tuya devices stop responding locally after an extended loss of access to Tuya's servers. Long-term offline operation of this MRC remains unverified. If local scheduling becomes unavailable, you can still set the temperature on the thermostat itself. [Tuya Local offline operation notes](https://github.com/make-all/tuya-local#offline-operation-issues), [MRC 1 manual](https://www.magnumheating.nl/wp-content/uploads/2023/10/MRC_quickguide_2023_EN_V1.pdf)
+
+### Why did local control stop after I paired the MRC with MAGNUM Heat again?
+
+Re-pairing changes the local key. To restore the working setup, pair the MRC with Smart Life again and retrieve its current device ID and local key. [Tuya Local pairing notes](https://github.com/make-all/tuya-local#configuration), [Find the thermostat details](#2-find-the-thermostat-details)
+
+On the machine running Docker, update `TUYA_DEVICE_ID` and `TUYA_LOCAL_KEY` in `thermostat.env` and confirm that `TUYA_IP` still matches the MRC's local address. Put the MRC in **Manual** mode with **°C** selected, then run the read-only check.
+
+```sh
+docker compose stop heating
+docker compose run --rm heating check
+```
+
+Once the reported set temperature matches the display, recreate the service so it loads the new values.
+
+```sh
+docker compose up -d --force-recreate heating
+```
+
 ## Operation and troubleshooting
 
 - The scheduler checks the MRC at startup and every 30 seconds. When the MRC is unreachable, the last set temperature may stay active until the connection returns.
