@@ -1,0 +1,20 @@
+services:
+  heating:
+    build: .
+    init: true
+    restart: unless-stopped
+    env_file:
+      - path: thermostat.env
+        format: raw
+    environment:
+      TZ: Europe/Berlin
+      STATUS_BIND_IP: "${STATUS_BIND_IP:-127.0.0.1}"
+      STATUS_ALLOWED_CIDR: "${STATUS_ALLOWED_CIDR:-}"
+    ports:
+      - "${STATUS_BIND_IP:-127.0.0.1}:${STATUS_PORT:-8088}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/healthz', timeout=2).close()"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 30s

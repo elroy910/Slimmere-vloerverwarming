@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.env
+.env.*
+!.env.example
+thermostat.env
+thermostat.env.*
+!thermostat.env.example
+devices.json
+snapshot.json
+tinytuya.json
+tuya*.json
+tuya*.csv
+tuya-login-qr.png
