@@ -18,7 +18,7 @@ POLL_SECONDS = 30
 SCHEDULE_TRANSITIONS = (
     (wall_time(6, 0), True),
     (wall_time(7, 30), False),
-    (wall_time(19, 0), True),
+    (wall_time(18, 0), True),
     (wall_time(22, 0), False),
 )
 MODES = ("AUTO", "MANUAL", "HOLIDAY", "FROST", "SLOW")
