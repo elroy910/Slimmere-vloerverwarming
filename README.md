@@ -119,9 +119,15 @@ The stock MRC gets its local key during pairing. A self-generated key and fully 
 
 An existing installation can keep working as long as the MRC responds on the LAN and its current key remains valid. A reset or re-pair requires a fresh key, which could become unavailable if Tuya stops providing the pairing service. Some Tuya devices stop responding locally after an extended loss of access to Tuya's servers. Long-term offline operation of this MRC remains unverified. If local scheduling becomes unavailable, you can still set the temperature on the thermostat itself. [Tuya Local offline operation notes](https://github.com/make-all/tuya-local#offline-operation-issues), [MRC 1 manual](https://www.magnumheating.nl/wp-content/uploads/2023/10/MRC_quickguide_2023_EN_V1.pdf)
 
+### Does MAGNUM support using MAGNUM Heat alongside this scheduler?
+
+MAGNUM Heating support confirmed that the MRC 1 uses Tuya with the MAGNUM Heat app. MAGNUM offers no supported way to retrieve the device ID or Tuya local key for an MRC 1 paired with MAGNUM Heat. It also offers no official local API for using MAGNUM Heat alongside a third-party controller.
+
+MAGNUM recommends its app for control and programming. Local Tuya integrations fall outside its support, and changes to the pairing or the Tuya platform can affect whether they continue to work.
+
 ### Why did local control stop after I paired the MRC with MAGNUM Heat again?
 
-Re-pairing changes the local key. To restore the working setup, pair the MRC with Smart Life again and retrieve its current device ID and local key. [Tuya Local pairing notes](https://github.com/make-all/tuya-local#configuration), [Find the thermostat details](#2-find-the-thermostat-details)
+Re-pairing can change the local key and leave the scheduler's configuration out of date. To restore the working setup, pair the MRC with Smart Life again and retrieve its current device ID and local key. [Tuya Local pairing notes](https://github.com/make-all/tuya-local#configuration), [Find the thermostat details](#2-find-the-thermostat-details)
 
 On the machine running Docker, update `TUYA_DEVICE_ID` and `TUYA_LOCAL_KEY` in `thermostat.env` and confirm that `TUYA_IP` still matches the MRC's local address. Put the MRC in **Manual** mode with **°C** selected, then run the read-only check.
 
